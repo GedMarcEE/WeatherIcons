@@ -130,9 +130,12 @@ src/main/java/com/jwebmp/plugins/weathericons/
 ├── WeatherIcon.java                     # Enum with 222 icon constants
 ├── WeatherIconsPageConfigurator.java    # Auto-registration via ServiceLoader
 └── implementations/
-    ├── WeatherIconsInclusionModule.java
     └── WeatherExclusionsModule.java
 ```
+
+Weather Icons does not contribute a scan inclusion. Its page configurator is loaded through `IPageConfigurator` on both JPMS and classpath. The Angular generator reads the provider's npm dependency and both stylesheet annotations directly through that SPI, even when the provider's module is excluded from ClassGraph.
+
+`WeatherExclusionsModule` excludes `com.jwebmp.plugins.weathericons`, `weather-icons.jar` and numerically versioned Weather Icons JARs. It does not exclude similarly named application artifacts. Both exclusion SPIs use the current `com.guicedee.client.services.config` service names. Applications can bypass custom exclusions using `getConfig().setExcludeModulesAndJars(false)` before scanning; normal Weather Icons usage needs no scan registration.
 
 ---
 
