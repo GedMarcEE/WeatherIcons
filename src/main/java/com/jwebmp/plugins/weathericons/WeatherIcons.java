@@ -43,7 +43,7 @@ public class WeatherIcons<J extends WeatherIcons<J>> extends Italic<J>
      */
     public WeatherIcons(WeatherIcon icon) {
         this();
-        this.icon = icon;
+        setIcon(icon);
     }
 
     /**
@@ -66,7 +66,12 @@ public class WeatherIcons<J extends WeatherIcons<J>> extends Italic<J>
     @SuppressWarnings("unchecked")
     @NotNull
     public J setIcon(WeatherIcon icon) {
+        if (this.icon != null) getClasses().remove(this.icon.toString());
         this.icon = icon;
+        if (icon != null) {
+            addClass("wi");
+            addClass(icon);
+        }
         return (J) this;
     }
 

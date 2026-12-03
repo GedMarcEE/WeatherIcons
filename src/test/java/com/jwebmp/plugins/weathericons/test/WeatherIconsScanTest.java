@@ -31,6 +31,15 @@ public class WeatherIconsScanTest {
     private static final String MODULE = "com.jwebmp.plugins.weathericons";
 
     @Test
+    void rendersTheSelectedConditionAndReplacesItWhenChanged() {
+        var icon = new com.jwebmp.plugins.weathericons.WeatherIcons<>(WeatherIcon.day_sunny);
+        assertTrue(icon.toTinyString().contains("wi-day-sunny"));
+        icon.setIcon(WeatherIcon.day_cloudy);
+        assertTrue(icon.getClasses().contains("wi-day-cloudy"));
+        assertFalse(icon.getClasses().contains("wi-day-sunny"));
+    }
+
+    @Test
     void bothServiceRegistrationFormatsExcludeWeatherWithoutIncludingIt() throws Exception {
         assertEquals(
                 Boolean.parseBoolean(System.getProperty("weather.expectedNamed", "true")),
